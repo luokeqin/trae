@@ -1,0 +1,43 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.personnel.mapper.PersonnelMapper">
+
+    <resultMap type="com.ruoyi.personnel.entity.Personnel" id="PersonnelResult">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="gender" column="gender"/>
+        <result property="age" column="age"/>
+        <result property="phone" column="phone"/>
+        <result property="email" column="email"/>
+        <result property="department" column="department"/>
+        <result property="position" column="position"/>
+        <result property="hireDate" column="hire_date"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectPersonnelVo">
+        select id, name, gender, age, phone, email, department, position, hire_date, status, create_time, update_time from sys_personnel
+    </sql>
+
+    <select id="selectPersonnelList" resultMap="PersonnelResult">
+        <include refid="selectPersonnelVo"/>
+        <where>
+            <if test="query.name != null and query.name != ''">
+                AND name LIKE CONCAT('%', #{query.name}, '%')
+            </if>
+            <if test="query.gender != null and query.gender != ''">
+                AND gender = #{query.gender}
+            </if>
+            <if test="query.department != null and query.department != ''">
+                AND department LIKE CONCAT('%', #{query.department}, '%')
+            </if>
+            <if test="query.status != null and query.status != ''">
+                AND status = #{query.status}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+</mapper>
